@@ -3,7 +3,7 @@ export const site = {
   shortName: "Kova",
   email: "hello@kova.studio",
   location: "Helsinki, Finland",
-  url: "https://kova.studio",
+  url: "https://kova-studio-design-agency.vercel.app",
   description:
     "Kova is an independent design studio building bold brand identities, digital products, and websites for ambitious teams.",
   socials: [

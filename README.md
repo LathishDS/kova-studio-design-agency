@@ -8,13 +8,11 @@ A single-page design agency website built for the Next.js Developer Internship t
 
 ## Live demo
 
-Add your Vercel URL here after deploying:
+**https://kova-studio-design-agency.vercel.app**
 
-```
-https://your-project.vercel.app
-```
+**Repository:** [github.com/LathishDS/kova-studio-design-agency](https://github.com/LathishDS/kova-studio-design-agency)
 
-The project is ready to deploy on Vercel — see [Deployment](#deployment).
+The project is deployed on Vercel and configured for production builds.
 
 ## Tech stack
 
@@ -26,7 +24,7 @@ The project is ready to deploy on Vercel — see [Deployment](#deployment).
 | Fonts | `next/font/google` — Geist, Bricolage Grotesque, Instrument Serif |
 | Images | `next/image` with local WebP artwork |
 | Linting | ESLint (`eslint-config-next`) |
-| Deployment | Vercel-ready |
+| Deployment | Vercel |
 
 ## Features
 
@@ -111,10 +109,14 @@ The contact form validates in the browser and simulates a 900 ms request so the 
 
 ## Deployment
 
-1. Push this folder to a GitHub repository.
-2. Import the repository at [vercel.com/new](https://vercel.com/new).
-3. Keep the detected defaults (`next build`, root directory if the app is in a subfolder).
-4. Set `site.url` in `src/data/site.ts` to the assigned domain and redeploy.
+The site is deployed on Vercel at **https://kova-studio-design-agency.vercel.app**.
+
+For future changes:
+
+1. Commit and push to `main` on GitHub.
+2. If the Vercel Git integration is connected, a production deployment starts automatically.
+3. Otherwise, run `npx vercel --prod` from this folder.
+4. If you attach a custom domain, update `site.url` in `src/data/site.ts` and redeploy.
 
 No environment variables are required for the current demo.
 
@@ -123,7 +125,7 @@ No environment variables are required for the current demo.
 - The agency, clients, projects, metrics, and case-study imagery are fictional; the artwork was created specifically for this task and does not use stock photography.
 - Portfolio cards are intentionally non-clickable rather than linking to invented case studies.
 - The contact form is a front-end demonstration only, as allowed by the brief.
-- `https://kova.studio` is a placeholder production URL until the site is deployed.
+- The production URL is `https://kova-studio-design-agency.vercel.app`; update `site.url` if you attach a custom domain.
 - Dark mode defaults to the visitor's system preference, then follows the manual toggle.
 
 ## Quality checks
