@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kova Studio — Design Agency Homepage
 
-## Getting Started
+A single-page design agency website built for the Next.js Developer Internship task. The brand, copy, and artwork are fictional and were created for this submission.
 
-First, run the development server:
+**Concept:** an independent Helsinki studio with a warm editorial layout, an electric lime accent, and a confident, typographic voice.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Kova Studio homepage preview](./public/og.png)
+
+## Live demo
+
+Add your Vercel URL here after deploying:
+
+```
+https://your-project.vercel.app
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The project is ready to deploy on Vercel — see [Deployment](#deployment).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Turbopack) |
+| UI | React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Fonts | `next/font/google` — Geist, Bricolage Grotesque, Instrument Serif |
+| Images | `next/image` with local WebP artwork |
+| Linting | ESLint (`eslint-config-next`) |
+| Deployment | Vercel-ready |
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- **Four required sections** — Hero, Services, Portfolio, and Contact, each implemented as its own component.
+- **Responsive layout** — tested from 390 px mobile through wide desktop, with a dedicated mobile navigation panel.
+- **Dark mode** — system-aware first load, manual toggle, and `localStorage` persistence with no flash of the wrong theme.
+- **Motion** — staggered hero entrance, scroll reveals, hover interactions, marquee, rotating badge, and reduced-motion fallbacks.
+- **Validated contact form** — inline errors, focus management, loading state, and a success confirmation. The form is intentionally client-side only.
+- **SEO** — metadata, canonical URL, Open Graph and Twitter cards, JSON-LD `ProfessionalService` schema, `robots.txt`, `sitemap.xml`, and a custom favicon.
+- **Accessibility** — semantic landmarks, skip link, labelled form fields, visible focus styles, `aria-invalid`/`aria-describedby`, keyboard-closable mobile menu, and motion preferences.
+- **Branded 404** — a custom `not-found.tsx` that keeps the site shell and visual language.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Getting started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Requirements:** Node.js 20.9+ (built with Node 22) and npm.
 
-## Deploy on Vercel
+```bash
+npm install
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open [http://localhost:3000](http://localhost:3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server with Turbopack |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript without emitting files |
+
+## Project structure
+
+```
+src/
+├─ app/
+│  ├─ layout.tsx        # Fonts, metadata, theme bootstrap, header/footer shell
+│  ├─ page.tsx          # Section composition + JSON-LD
+│  ├─ globals.css       # Design tokens, dark theme, animations, form styles
+│  ├─ not-found.tsx     # Branded 404
+│  ├─ robots.ts         # Generated robots.txt
+│  ├─ sitemap.ts        # Generated sitemap.xml
+│  └─ icon.svg          # Favicon
+├─ components/
+│  ├─ forms/
+│  │  └─ ContactForm.tsx
+│  ├─ layout/
+│  │  ├─ Header.tsx
+│  │  └─ Footer.tsx
+│  ├─ sections/
+│  │  ├─ Hero.tsx
+│  │  ├─ Services.tsx
+│  │  ├─ Portfolio.tsx
+│  │  └─ Contact.tsx
+│  ├─ ui/
+│  │  ├─ Container.tsx
+│  │  ├─ Logo.tsx
+│  │  ├─ Reveal.tsx
+│  │  ├─ SectionHeading.tsx
+│  │  └─ ThemeToggle.tsx
+│  └─ icons.tsx
+└─ data/
+   └─ site.ts           # Brand, navigation, services, projects, stats, socials
+public/
+├─ og.png               # 1200×630 social preview
+└─ work/                # Optimized WebP portfolio artwork
+```
+
+## Editing content
+
+Almost all copy lives in [`src/data/site.ts`](./src/data/site.ts): brand details, email, location, social links, navigation, services, projects, stats, and marquee items.
+
+- **Portfolio images:** replace files in `public/work/` and update the matching `image` paths.
+- **SEO URL:** change `site.url` to the production domain before deploying. It feeds `metadataBase`, Open Graph URLs, `robots.txt`, the sitemap, and JSON-LD.
+- **Social links:** the current entries point to the platforms' homepages because the studio is fictional. Replace them with real profile URLs.
+
+## Contact form behaviour
+
+The contact form validates in the browser and simulates a 900 ms request so the loading and success states are visible. **No data is sent or stored.** This is labelled in the UI. To make it production-ready, connect `handleSubmit` in `src/components/forms/ContactForm.tsx` to a route handler, server action, or form service.
+
+## Deployment
+
+1. Push this folder to a GitHub repository.
+2. Import the repository at [vercel.com/new](https://vercel.com/new).
+3. Keep the detected defaults (`next build`, root directory if the app is in a subfolder).
+4. Set `site.url` in `src/data/site.ts` to the assigned domain and redeploy.
+
+No environment variables are required for the current demo.
+
+## Assumptions
+
+- The agency, clients, projects, metrics, and case-study imagery are fictional; the artwork was created specifically for this task and does not use stock photography.
+- Portfolio cards are intentionally non-clickable rather than linking to invented case studies.
+- The contact form is a front-end demonstration only, as allowed by the brief.
+- `https://kova.studio` is a placeholder production URL until the site is deployed.
+- Dark mode defaults to the visitor's system preference, then follows the manual toggle.
+
+## Quality checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+All three pass, and the homepage is statically prerendered at build time.
